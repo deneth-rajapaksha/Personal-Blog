@@ -1,0 +1,154 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { topicPageSchema } from '../../lib/structuredData';
+
+export async function getStaticPaths() {
+  const topics = await getCollection('topics');
+  return topics.map(topic => ({ params: { slug: topic.id } }));
+}
+
+const { slug } = Astro.params;
+const topic = await getEntry('topics', slug!);
+if (!topic) return Astro.redirect('/404');
+
+const { Content } = await render(topic);
+
+const allPosts = await getCollection('posts', ({ data }) =>
+  data.topic === slug && data.draft !== true
+);
+const posts = allPosts.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+const url = `https://blog.denethrajapaksha.com/topics/${slug}`;
+const structuredData = topicPageSchema({
+  title: topic.data.title,
+  description: topic.data.description,
+  url,
+});
+---
+
+<BaseLayout
+  title={topic.data.title}
+  description={topic.data.description}
+  structuredData={structuredData}
+>
+  <header class="topic-header">
+    <span class="topic-label">Topic</span>
+    <h1>{topic.data.title}</h1>
+    <p class="topic-description">{topic.data.description}</p>
+  </header>
+
+  <div class="topic-body">
+    <Content />
+  </div>
+
+  <div class="section-divider"></div>
+
+  <section class="post-list">
+    <div class="section-header">
+      <h2>All Posts</h2>
+      <span class="post-count">{posts.length} {posts.length === 1 ? 'post' : 'posts'}</span>
+    </div>
+    {posts.length === 0
+      ? <p class="empty-state">No posts yet — check back soon.</p>
+      : <div class="post-grid">{posts.map(post => <PostCard post={post} />)}</div>
+    }
+  </section>
+</BaseLayout>
+
+<style>
+  .topic-header {
+    margin-bottom: 2rem;
+  }
+
+  .topic-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .topic-description {
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  .topic-body {
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--color-text-secondary);
+    max-width: 600px;
+  }
+
+  .topic-body :global(h2) { font-size: 1.2rem; margin: 1.5rem 0 0.5rem; font-family: var(--font-serif); color: var(--color-text); }
+  .topic-body :global(h3) { font-size: 1rem; margin: 1.25rem 0 0.5rem; color: var(--color-text); }
+  .topic-body :global(p)  { margin-bottom: 1rem; }
+  .topic-body :global(a)  { color: var(--color-text); text-decoration: underline; text-underline-offset: 3px; }
+  .topic-body :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    background: var(--color-code-bg);
+    padding: 0.15em 0.35em;
+    border-radius: 3px;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--color-border);
+    margin: 2.5rem 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-header h2 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .post-count {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  .post-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .empty-state {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+</style>

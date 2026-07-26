@@ -1,7 +1,7 @@
 ---
 title: "How I Built This blog with Astro"
 description: "A behind-the-scenes look at how I built my personal blog with Astro, content collections, Markdown, static pages, and SEO-friendly metadata."
-topic: "JavaScript"
+topic: "javascript"
 date: 2026-07-21
 updatedDate: 2026-07-21
 image: "/og-image.png"

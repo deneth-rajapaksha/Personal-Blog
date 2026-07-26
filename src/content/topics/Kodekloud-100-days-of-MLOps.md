@@ -1,5 +1,5 @@
 ---
-title: "Kodekloud-100-days-of-MLOps"
+title: "Kodekloud 100 Days of MLOps"
 description: "Notes on how I completed(ing) the kodekloud 100 days of MLOps tasks"
 order: 1
 ---

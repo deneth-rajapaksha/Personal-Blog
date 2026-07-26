@@ -1,7 +1,7 @@
 ---
 title: 'KodeKloud 100 Days of MLOps – Day 1: Setting Up a Standardized Python Environment'
 description: 'Step-by-step walkthrough of Day 1 task in KodeKloud 100 Days of MLOps challenge: setting up a virtual environment, installing ML dependencies, and generating requirements.txt on controlplane.'
-topic: 'Kodekloud 100 days of MLOps'
+topic: 'Kodekloud-100-days-of-MLOps'
 date: 2026-07-26
 updatedDate: 2026-07-26
 tags: ['MLOps', 'KodeKloud', 'Python', 'Virtual Environment', 'DevOps']

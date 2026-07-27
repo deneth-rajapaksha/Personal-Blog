@@ -1,12 +1,13 @@
 ---
 
-title: 'KodeKloud 100 Days of MLOps – Day 1: Setting Up a Standardized Python Environment'
+title: 'KodeKloud 100 Days of MLOps – Day 2: Fix a Broken JupyterLab Server Configuration'
 description: 'Step-by-step walkthrough of Day 2 task in KodeKloud 100 Days of MLOps challenge: diagnosing configuration errors, enabling root access, setting correct IP bindings, and launching a JupyterLab server. .'
 topic: 'kodekloud-100-days-of-mlops'
 date: 2026-07-27
 updatedDate: 2026-07-27
 tags: ['MLOps', 'KodeKloud', 'Python', 'Virtual Environment', 'DevOps']
 draft: false
+---
 
 Misconfigured infrastructure is one of the most common blockers in MLOps workflows. When team configurations prevent core services from launching, understanding how to inspect, diagnose, and repair configuration files is essential.
 
